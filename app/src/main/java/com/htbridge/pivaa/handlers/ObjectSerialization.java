@@ -3,13 +3,14 @@ package com.htbridge.pivaa.handlers;
 import android.util.Log;
 import android.widget.Toast;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.io.Serializable;
 
 public class ObjectSerialization implements Serializable {
@@ -41,11 +42,10 @@ public class ObjectSerialization implements Serializable {
      */
     public void saveObject() {
         try {
-            File f = new File(this.location);
-            FileOutputStream fos = new FileOutputStream(f);
-            ObjectOutputStream os = new ObjectOutputStream(fos);
-            os.writeObject(this);
-            os.close();
+            JSONObject json = new JSONObject();
+            json.put("proof", getProof());
+            FileOutputStream fos = new FileOutputStream(new File(this.location));
+            fos.write(json.toString().getBytes("UTF-8"));
             fos.close();
 
             Log.i("htbridge", "[ SAVE ] Serialization SUCCESS!");
@@ -53,6 +53,8 @@ public class ObjectSerialization implements Serializable {
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
+            e.printStackTrace();
+        } catch (JSONException e) {
             e.printStackTrace();
         }
 
@@ -64,14 +66,14 @@ public class ObjectSerialization implements Serializable {
      */
     public void loadObject() {
         try {
-            File f = new File(this.location);
-            FileInputStream fis = new FileInputStream(f);
-            ObjectInputStream is = new ObjectInputStream(fis);
-            ObjectSerialization des = (ObjectSerialization) is.readObject();
-            is.close();
+            File file = new File(this.location);
+            FileInputStream fis = new FileInputStream(file);
+            byte[] data = new byte[(int) file.length()];
+            fis.read(data);
             fis.close();
 
-            this.setProof(des.getProof());
+            JSONObject json = new JSONObject(new String(data, "UTF-8"));
+            this.setProof(json.getString("proof"));
 
             Log.i("htbridge", "[ LOAD ] Serialization SUCCESS!");
             return;
@@ -79,7 +81,7 @@ public class ObjectSerialization implements Serializable {
             e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
-        } catch (ClassNotFoundException e) {
+        } catch (JSONException e) {
             e.printStackTrace();
         }
 

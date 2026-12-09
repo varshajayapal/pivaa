@@ -19,6 +19,7 @@ import android.widget.TextView;
 
 import com.htbridge.pivaa.handlers.Authentication;
 import com.htbridge.pivaa.handlers.MenuHandler;
+import com.htbridge.pivaa.handlers.VulnerableReceiver;
 
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -56,7 +57,7 @@ public class BroadcastReceiverActivity extends AppCompatActivity {
         // setting up configuration for WebView
         webSettings.setJavaScriptEnabled(true);
         webSettings.setAllowFileAccess(true);
-        webSettings.setAllowUniversalAccessFromFileURLs(true);
+        webSettings.setAllowUniversalAccessFromFileURLs(false);
 
         location = this.getExternalFilesDir(null) + "/broadcast.html";
         myWebView.loadUrl("file://" + location);
@@ -84,7 +85,7 @@ public class BroadcastReceiverActivity extends AppCompatActivity {
                 String input_broadcast = mBroadcastInputView.getText().toString();
 
 
-                Intent intent = new Intent();
+                Intent intent = new Intent(BroadcastReceiverActivity.this, VulnerableReceiver.class);
                 intent.setAction("service.vulnerable.vulnerableservice.LOG");
                 intent.putExtra("data", input_broadcast);
                 intent.putExtra("location", location);
