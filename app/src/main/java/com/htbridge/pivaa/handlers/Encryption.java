@@ -2,7 +2,7 @@ package com.htbridge.pivaa.handlers;
 
 import java.math.BigInteger;
 import java.security.MessageDigest;
-import java.util.Random;
+import java.security.SecureRandom;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
@@ -38,7 +38,7 @@ public final class Encryption {
      * @return
      */
     public static String rng() {
-        Random rnd = new Random();
+        SecureRandom rnd = new SecureRandom();
         int n = rnd.nextInt(100000) + 1;
 
         return Integer.toString(n);
