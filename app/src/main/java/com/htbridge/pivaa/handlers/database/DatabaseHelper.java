@@ -252,7 +252,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         try {
             Log.d("htbridge", "rawSQLQueryCursor: " + query);
 
-            Cursor cursor = db.rawQuery(query, null);
+            Cursor cursor = db.query(TABLE_DATA, null, KEY_ID + " = ?", new String[]{query}, null, null, null);
             return cursor;
 
 
