@@ -90,7 +90,7 @@ public class DatabaseActivity extends AppCompatActivity {
                 EditText mTitleDatabaseView = (EditText) findViewById(R.id.raw_sql_database);
                 String rawSQLText = mTitleDatabaseView.getText().toString();
 
-                String result = db.rawSQLQuery(rawSQLText);
+                String result = db.rawSQLQuery("SELECT * FROM data WHERE title = ?", new String[]{ rawSQLText });
                 Log.d("htbridge", result);
 
                 TextView mOutputDatabaseView = (TextView) findViewById(R.id.output_database);

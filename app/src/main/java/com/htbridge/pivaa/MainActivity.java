@@ -3,9 +3,11 @@ package com.htbridge.pivaa;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.annotation.TargetApi;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.StrictMode;
+import android.provider.Settings;
 import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
 
@@ -31,6 +33,9 @@ import com.htbridge.pivaa.handlers.Authentication;
 import com.htbridge.pivaa.handlers.database.DatabaseHelper;
 import com.htbridge.pivaa.handlers.MenuHandler;
 import com.htbridge.pivaa.handlers.database.DatabaseRecord;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * A login screen that offers login via username/password.
@@ -76,6 +81,7 @@ public class MainActivity extends AppCompatActivity {
                 WindowManager.LayoutParams.FLAG_SECURE
         );
         setContentView(R.layout.activity_main);
+        warnIfThirdPartyImeActive();
 
         // Set up the login form.
         mUsernameView = (EditText) findViewById(R.id.username);
@@ -207,6 +213,30 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+
+    private void warnIfThirdPartyImeActive() {
+        String currentIme = Settings.Secure.getString(
+                getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+        if (currentIme == null) {
+            return;
+        }
+        List<String> trustedImePackages = Arrays.asList(
+                "com.android.inputmethod.latin",
+                "com.google.android.inputmethod.latin");
+        String activePackage = currentIme.split("/")[0];
+        if (!trustedImePackages.contains(activePackage)) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Security Warning")
+                    .setMessage("A third-party keyboard is active. Keystrokes may be captured.")
+                    .setPositiveButton("Continue", new android.content.DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(android.content.DialogInterface dialog, int which) {
+                            dialog.dismiss();
+                        }
+                    })
+                    .show();
+        }
+    }
 
     private boolean isUsernameValid(String username) {
         //TODO: Replace this with your own logic
