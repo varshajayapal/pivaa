@@ -224,7 +224,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             while (!cursor.isAfterLast()) {
                 String e = DatabaseUtils.dumpCurrentRowToString(cursor);
 
-                Log.d("htbridge", e);
                 sb.append(e).append("\n");
 
                 cursor.moveToNext();
