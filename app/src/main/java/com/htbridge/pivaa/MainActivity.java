@@ -30,6 +30,7 @@ import android.widget.TextView;
 
 import com.htbridge.pivaa.handlers.API;
 import com.htbridge.pivaa.handlers.Authentication;
+import com.htbridge.pivaa.handlers.HookingDetector;
 import com.htbridge.pivaa.handlers.database.DatabaseHelper;
 import com.htbridge.pivaa.handlers.MenuHandler;
 import com.htbridge.pivaa.handlers.database.DatabaseRecord;
@@ -76,6 +77,13 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!BuildConfig.DEBUG && SecurityUtils.isDeveloperOptionsEnabled(this)) {
+            finish();
+            return;
+        }
+        if (HookingDetector.isHooked(getApplicationContext())) {
+            throw new SecurityException("Dynamic hooking framework detected");
+        }
         getWindow().setFlags(
                 WindowManager.LayoutParams.FLAG_SECURE,
                 WindowManager.LayoutParams.FLAG_SECURE
@@ -145,6 +153,25 @@ public class MainActivity extends AppCompatActivity {
         db.addRecord(new DatabaseRecord(config.default_title_database_item, config.default_author_database_item));
     }
 
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!BuildConfig.DEBUG && SecurityUtils.isAdbEnabled(this)) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Security Warning")
+                    .setMessage("USB debugging (ADB) is enabled. Please disable it to continue.")
+                    .setCancelable(false)
+                    .setPositiveButton("Exit", new android.content.DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(android.content.DialogInterface dialog, int which) {
+                            finish();
+                        }
+                    })
+                    .show();
+        }
+    }
 
 
     /**

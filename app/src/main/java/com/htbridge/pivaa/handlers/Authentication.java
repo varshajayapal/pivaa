@@ -34,8 +34,6 @@ public class Authentication extends AppCompatActivity {
     public boolean saveCache(Context context, String username, String password) {
         String content = username + ":" + password;
 
-        Log.i( "info", "saveLoginInfo: username = " + username + " | password = " + password);
-
         try {
             File outputDir = context.getCacheDir(); // context being the Activity pointer
             File outputFile = File.createTempFile("cache", "", outputDir);
@@ -115,7 +113,6 @@ public class Authentication extends AppCompatActivity {
 
             String filename = context.getExternalFilesDir(null) + "/credentials.dat";
 
-            Log.i( "htbridge", "saveLoginInfoExternalStorage: username = " + username + " | password = " + password);
             Log.i( "htbridge", "saveLoginInfoExternalStorage: opening for writing " + filename);
 
             File file = new File(context.getExternalFilesDir(null), "/credentials.dat");
