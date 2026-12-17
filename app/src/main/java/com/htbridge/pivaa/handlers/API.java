@@ -42,7 +42,7 @@ public class API extends AppCompatActivity {
                 HttpsURLConnection https = (HttpsURLConnection) url.openConnection();
                 urlConnection = https;
             } else {
-                urlConnection = (HttpURLConnection) url.openConnection();
+                throw new IllegalArgumentException("Only HTTPS connections are permitted");
             }
 
             InputStreamReader inputStream = new InputStreamReader(urlConnection.getInputStream());

@@ -207,8 +207,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     /**
      * Raw SQL Query
      * @param query
+     * @param selectionArgs
      */
-    public String rawSQLQuery(String query) {
+    public String rawSQLQuery(String query, String[] selectionArgs) {
 
 
         StringBuilder sb = new StringBuilder();
@@ -217,13 +218,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         try {
             Log.d("htbridge", "rawSQLQuery: " + query);
 
-            Cursor cursor = db.rawQuery(query, null);
+            Cursor cursor = db.rawQuery(query, selectionArgs);
             if (cursor != null) cursor.moveToFirst();
 
             while (!cursor.isAfterLast()) {
                 String e = DatabaseUtils.dumpCurrentRowToString(cursor);
 
-                Log.d("htbridge", e);
                 sb.append(e).append("\n");
 
                 cursor.moveToNext();
