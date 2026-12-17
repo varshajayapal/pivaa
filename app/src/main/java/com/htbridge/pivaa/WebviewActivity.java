@@ -1,5 +1,6 @@
 package com.htbridge.pivaa;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
@@ -9,8 +10,10 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -49,10 +52,17 @@ public class WebviewActivity extends AppCompatActivity {
         myWebView = (WebView) findViewById(R.id.webview);
         WebSettings webSettings = myWebView.getSettings();
         myWebView.setWebChromeClient(new WebChromeClient());
+        myWebView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                return !"https".equalsIgnoreCase(uri.getScheme());
+            }
+        });
 
         // setting up configuration for WebView
-        webSettings.setJavaScriptEnabled(true);
-        webSettings.setAllowFileAccess(true);
+        webSettings.setJavaScriptEnabled(false);
+        webSettings.setAllowFileAccess(false);
         webSettings.setPluginState(WebSettings.PluginState.ON);
         webSettings.setAllowUniversalAccessFromFileURLs(false);
 
@@ -107,8 +117,8 @@ public class WebviewActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 EditText mWebviewURLView = (EditText) findViewById(R.id.url_webview);
-                myWebView.loadUrl("http://google.com");
-                mWebviewURLView.setText("http://google.com", TextView.BufferType.EDITABLE);
+                myWebView.loadUrl("https://google.com");
+                mWebviewURLView.setText("https://google.com", TextView.BufferType.EDITABLE);
             }
 
         });

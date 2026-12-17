@@ -22,3 +22,7 @@
 -assumenosideeffects class android.util.Log {
  public static int d(...);
 }
+-assumenosideeffects class android.util.Log {
+ public static int v(...);
+ public static int i(...);
+}
